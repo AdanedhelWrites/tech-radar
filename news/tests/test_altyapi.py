@@ -22,6 +22,36 @@ class CeleryUygulamasiTests(SimpleTestCase):
         self.assertTrue(fetch_cve_task.app.conf.task_track_started)
 
 
+class BrokerSurucuUyumuTests(SimpleTestCase):
+    """Kurulu kombu, kurulu redis-py ile Redis kanali acabilmeli (2026-12-07).
+
+    PR #129 celery ve kombu'yu 5.7.0'a cikardi; kombu 5.7 redis-py >= 6.4 ister ama
+    requirements.in'de redis==5.3.1 kaldi (major atlama Dependabot'ta kapali, celery
+    'redis' extra'si istenmedigi icin cozucu catismayi gormedi). Kanal acilisi
+    VersionMismatch firlatiyordu: worker ve Beat broker'a baglanamaz, /api/v1/refresh/
+    500 doner. Birim testleri broker'a dokunmadigi icin CI yesil kaldi; bunu yalniz
+    DAST dusuk onemli bir uyari olarak yakaladi.
+    """
+
+    def test_kombu_redis_kanali_kurulu_redis_py_ile_acilir(self):
+        from kombu import Connection
+        from kombu.exceptions import VersionMismatch
+        from redis.exceptions import RedisError
+
+        # Surum denetimi kanal kurulurken, aga cikilmadan once yapilir. Adres bilerek
+        # erisilemez: test canli broker'a dokunmaz, yalniz surucu uyumunu olcer.
+        baglanti = Connection('redis://127.0.0.1:1/0', transport_options={
+            'socket_connect_timeout': 0.2, 'socket_timeout': 0.2})
+        try:
+            baglanti.channel()
+        except VersionMismatch as hata:
+            self.fail(f'kombu Redis tasiyicisi kurulu redis-py ile calismiyor: {hata}')
+        except (OSError, RedisError):
+            pass  # sunucu yok: beklenen; surum denetimi gecildi
+        finally:
+            baglanti.release()
+
+
 from django.conf import settings
 from django.core.cache import caches
 
