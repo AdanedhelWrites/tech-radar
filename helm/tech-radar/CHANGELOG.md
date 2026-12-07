@@ -6,6 +6,21 @@ dizinindeki her degisiklik `Chart.yaml` `version`'ini artirir ve buraya `## [sur
 basligi ekler; CI (`scripts/chart_surum_kontrol.sh`) bunu zorlar. `appVersion`
 uygulama imajinin etiketidir (CalVer `YYYY.M.N`).
 
+## [3.2.1] - 2026-12-07 — appVersion 2026.12.1
+
+Yalniz `appVersion` yukseltmesi; sablon ve values degismedi (render farki yalniz imaj etiketi ve `helm.sh/chart`).
+3.0.0-3.2.0 etiketlenmemisti; K8s 2.2.1'den dogrudan buraya gecer: 3.0.0 yukseltme notu gecerlidir
+(`config.app.geminiCveReserve` kalkti). Yukseltme sirasi: migration hook'u once calisir (0016-0019; 0019 haber
+tarihlerini duzeltir, tek seferlik veri gocu).
+
+Uygulama 2026.12.1 = main (2026-10-14 sonrasi): ceviri saglamlastirma ve Gemini onceliklendirme/paketleme/yedek zinciri
+(PR #77-#81, #102-#104, #111, #115, #116, #119), worker eszamanliligi 2 (#82), saglik seridinde ceviri kuyrugu (#83),
+CVE sablon basliklari ve CWE tekillestirme (#84, #110), pip hash sabitleme (#88), rapor XSS duzeltmesi (#92),
+zafiyet odakli Genel Bakis, koyu tema, sunucu tarafi filtre/siralama/sayfalama, Gundem, tekil kayit baglantisi ve
+arama (#93, #94, #105-#109, #117, #120), var olan CVE'lerin guncellenmesi + NVD sayfalama + KEV onceligi (#114),
+yazim yarisi/Redis yedek donusu/haber tarihi (#118), redis-py 6.4.0 + `celery[redis]` (kombu 5.7 broker uyumu, #139)
+ve Dependabot guncellemeleri (Django 5.2.19, celery 5.7.0).
+
 ## [3.2.0] - 2026-11-03 — appVersion 2026.10.3
 
 Yeni istege bagli values: ucretsiz yedek ceviri zinciri (spec
