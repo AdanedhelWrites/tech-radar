@@ -20,7 +20,7 @@ ENV VITE_API_URL=/api
 RUN npm run build
 
 # --- Stage 2: Serve ---
-FROM nginx:1.31-alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2
+FROM nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
 
 RUN apk upgrade --no-cache
 
